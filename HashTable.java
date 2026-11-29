@@ -25,8 +25,8 @@ public class HashTable {
     }
 
     private int getIndex(String key) {
-        return Math.abs(key.hashCode()) % buckets.length;
-    }
+        return Math.floorMod(key.hashCode(), buckets.length);
+}
 
     // 1. INSERT
     public void insert(String key, BikeTrip value) {
@@ -93,7 +93,21 @@ public class HashTable {
             }
         }
     }
+// Traverse without printing for benchmarks
+public int traverseCount() {
+    int count = 0;
 
+    for (int i = 0; i < buckets.length; i++) {
+        Node current = buckets[i];
+
+        while (current != null) {
+            count++;
+            current = current.next;
+        }
+    }
+
+    return count;
+}
     public int size() {
         return size;
     }

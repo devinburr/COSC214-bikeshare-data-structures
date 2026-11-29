@@ -64,6 +64,18 @@ public class DynamicArray {
             System.out.println(trips[i].rideId);
         }
     }
+    // Traverse without printing for benchmarks
+public int traverseCount() {
+    int count = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (trips[i] != null) {
+            count++;
+        }
+    }
+
+    return count;
+}
     // Size
     public int size() {
         return size;
